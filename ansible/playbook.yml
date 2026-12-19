@@ -1,0 +1,40 @@
+---
+- name: Deploy Spring PetClinic Docker Container
+  hosts: petclinic_targets
+
+  vars:
+    container_name: "spring-petclinic"
+    image_tag: "latest"
+
+  tasks:
+    - name: Log in to Nexus Docker Registry
+      ansible.builtin.command: >
+        docker login {{ nexus_docker_registry }}
+        -u {{ nexus_user }}
+        -p {{ nexus_password }}
+      no_log: true
+      when: nexus_user is defined and nexus_password is defined
+
+    - name: Pull PetClinic Docker image from Nexus
+      ansible.builtin.command: >
+        docker pull {{ nexus_docker_registry }}/{{ image_name }}:{{ image_tag }}
+
+    - name: Stop and remove existing PetClinic container (if running)
+      ansible.builtin.shell: docker rm -f {{ container_name }} || true
+
+    - name: Start new PetClinic container
+      ansible.builtin.command: >
+        docker run -d
+        --name {{ container_name }}
+        --restart unless-stopped
+        -p 8080:8080
+        {{ nexus_docker_registry }}/{{ image_name }}:{{ image_tag }}
+
+    - name: Prune unused Docker images to save disk on t3.micro
+      ansible.builtin.command: docker image prune -af
+
+    - name: Wait for PetClinic to listen on port 8080
+      ansible.builtin.wait_for:
+        port: 8080
+        delay: 5
+        timeout: 60
