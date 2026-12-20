@@ -35,7 +35,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv("${SONAR_SERVER}") {
-                    sh 'mvn -B sonar:sonar -Dsonar.projectKey=spring-petclinic'
+                    sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=spring-petclinic'
                 }
             }
         }
@@ -114,7 +114,7 @@ pipeline {
         always {
             sh '''
                 docker rmi "${NEXUS_DOCKER_REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}" "${NEXUS_DOCKER_REGISTRY}/${IMAGE_NAME}:latest" || true
-                docker image prune -f
+                docker image prune -f || true
             '''
         }
     }
