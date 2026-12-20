@@ -159,6 +159,6 @@ Jenkins Controller runs on port `8080`. SonarQube runs alongside it in Docker on
    - **SonarQube servers:** Name = `sonarqube`, URL = `http://<EC2-1-PRIVATE-IP>:9000`, Token = `sonarqube-token`.
    ![Add SonarQube Server in Jenkins](../img/09-jenkins-sonarqube-server.png)
    - **Global properties $\rightarrow$ Environment variables:**
-     - `NEXUS_URL` = `http://172.31.46.126:8081`
-     - `NEXUS_DOCKER_REGISTRY` = `172.31.46.126:8082`
+     - `NEXUS_URL` = `http://<EC2-2-PRIVATE-IP>:8081`
+     - `NEXUS_DOCKER_REGISTRY` = `<EC2-2-PRIVATE-IP>:8082`
    ![Jenkins Global Environment Variables](../img/11-jenkins-global-env-vars.png)
