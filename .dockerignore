@@ -2,5 +2,7 @@
 .mvn
 src
 ansible
+docs
+img
 README.md
 LICENSE.txt
